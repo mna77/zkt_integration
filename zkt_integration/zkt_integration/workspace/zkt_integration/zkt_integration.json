@@ -1,0 +1,244 @@
+{
+ "doctype": "Workspace",
+ "name": "ZKT Integration",
+ "label": "ZKT Integration",
+ "title": "ZKT Integration",
+ "module": "ZKT Integration",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "tool",
+ "indicator_color": "",
+ "sequence_id": 33,
+ "for_user": "",
+ "parent_page": "",
+ "restrict_to_domain": "",
+ "hide_custom": 0,
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-12 10:00:00.000000",
+ "modified": "2026-12-18 11:00:00.000000",
+ "idx": 0,
+ "docstatus": 0,
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR Manager"
+  }
+ ],
+ "shortcuts": [
+  {
+   "label": "ZKT Hub",
+   "type": "Page",
+   "link_to": "zkt-hub",
+   "color": "Green",
+   "doc_view": ""
+  },
+  {
+   "label": "ZKT Settings",
+   "type": "DocType",
+   "link_to": "ZKT Settings",
+   "color": "Blue",
+   "doc_view": ""
+  },
+  {
+   "label": "Employee Checkin",
+   "type": "DocType",
+   "link_to": "Employee Checkin",
+   "color": "Orange",
+   "doc_view": "List"
+  },
+  {
+   "label": "Punch Report",
+   "type": "Report",
+   "link_to": "ZKT Punch Report",
+   "color": "Purple",
+   "doc_view": ""
+  },
+  {
+   "label": "Colour and Sidebar",
+   "type": "DocType",
+   "link_to": "Site Colour Settings",
+   "color": "Red",
+   "doc_view": ""
+  },
+  {
+   "label": "Roles",
+   "type": "DocType",
+   "link_to": "Role",
+   "color": "Grey",
+   "doc_view": "List"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Attendance",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 5,
+   "onboard": 0,
+   "link_type": "",
+   "link_to": ""
+  },
+  {
+   "type": "Link",
+   "label": "ZKT Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "ZKT Settings",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Employee Checkin",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "Employee Checkin",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Employee",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "Employee",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Shift Type",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "Shift Type",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Activity Log",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "ZKT Attendance Log",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Reports",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0,
+   "link_type": "",
+   "link_to": ""
+  },
+  {
+   "type": "Link",
+   "label": "ZKT Punch Report",
+   "hidden": 0,
+   "is_query_report": 1,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "Report",
+   "link_to": "ZKT Punch Report",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "ZKT Hub",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "Page",
+   "link_to": "zkt-hub",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Desk & Roles",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 4,
+   "onboard": 0,
+   "link_type": "",
+   "link_to": ""
+  },
+  {
+   "type": "Link",
+   "label": "Site Colour Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "Site Colour Settings",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Role",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "Role",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Role Profile",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": "Role Profile",
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Role Permissions Manager",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "link_type": "Page",
+   "link_to": "permission-manager",
+   "dependencies": "",
+   "only_for": ""
+  }
+ ],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>ZKT Integration</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ZKT Hub\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ZKT Settings\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Checkin\", \"col\": 4}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Punch Report\", \"col\": 4}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Colour and Sidebar\", \"col\": 4}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Roles\", \"col\": 4}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Attendance\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Desk & Roles\", \"col\": 4}}]",
+ "type": "Workspace"
+}

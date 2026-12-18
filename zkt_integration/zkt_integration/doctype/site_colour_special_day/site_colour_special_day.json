@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "occasion",
+  "from_date",
+  "to_date",
+  "every_year",
+  "colour",
+  "custom_colour",
+  "show_label"
+ ],
+ "fields": [
+  {
+   "fieldname": "occasion",
+   "fieldtype": "Data",
+   "label": "Occasion",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "idx": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "idx": 2
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Leave empty for a single day.",
+   "idx": 3
+  },
+  {
+   "fieldname": "every_year",
+   "fieldtype": "Check",
+   "label": "Every Year",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1,
+   "idx": 4
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Select",
+   "label": "Colour",
+   "options": "Red\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey\nCustom",
+   "reqd": 1,
+   "in_list_view": 1,
+   "idx": 5
+  },
+  {
+   "fieldname": "custom_colour",
+   "fieldtype": "Color",
+   "label": "Custom Colour",
+   "depends_on": "eval:doc.colour=='Custom'",
+   "mandatory_depends_on": "eval:doc.colour=='Custom'",
+   "in_list_view": 1,
+   "columns": 2,
+   "idx": 6
+  },
+  {
+   "fieldname": "show_label",
+   "fieldtype": "Check",
+   "label": "Show the Occasion as a Label",
+   "default": "0",
+   "idx": 7
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ZKT Integration",
+ "name": "Site Colour Special Day",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

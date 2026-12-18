@@ -1,0 +1,220 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "ZKT Integration",
+ "name": "ZKT Device",
+ "owner": "Administrator",
+ "fields": [
+  {
+   "fieldname": "device_id",
+   "fieldtype": "Data",
+   "label": "Device Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Any name, e.g. front-door. Saved on every check-in.",
+   "idx": 1
+  },
+  {
+   "fieldname": "ip",
+   "fieldtype": "Data",
+   "label": "IP Address",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "idx": 2
+  },
+  {
+   "fieldname": "port",
+   "fieldtype": "Int",
+   "label": "Port",
+   "default": "4370",
+   "in_list_view": 1,
+   "columns": 1,
+   "idx": 3
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1,
+   "idx": 4
+  },
+  {
+   "fieldname": "punch_direction",
+   "fieldtype": "Select",
+   "label": "In or Out",
+   "options": "AUTO\nIN\nOUT\nNone",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "AUTO",
+   "description": "AUTO: use the device's state or alternate IN/OUT. IN / OUT: an entry-only or exit-only door. None: leave blank.",
+   "idx": 5
+  },
+  {
+   "fieldname": "pull_frequency",
+   "fieldtype": "Int",
+   "label": "Check Every (Minutes)",
+   "default": "0",
+   "description": "0 = follow the interval in the Sync tab.",
+   "idx": 6
+  },
+  {
+   "fieldname": "cb_dev1",
+   "fieldtype": "Column Break",
+   "idx": 7
+  },
+  {
+   "fieldname": "device_password",
+   "fieldtype": "Password",
+   "label": "Communication Key",
+   "description": "Only if the device has a numeric key. Most do not.",
+   "idx": 8
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Data",
+   "label": "Branch / Location",
+   "in_list_view": 1,
+   "columns": 2,
+   "idx": 9
+  },
+  {
+   "fieldname": "clock_offset",
+   "fieldtype": "Int",
+   "label": "Clock Offset (Minutes)",
+   "default": "0",
+   "description": "Added to every punch, for a device whose clock runs wrong or in another time zone.",
+   "idx": 10
+  },
+  {
+   "fieldname": "force_udp",
+   "fieldtype": "Check",
+   "label": "Use UDP",
+   "default": "0",
+   "description": "For older devices that do not speak TCP.",
+   "idx": 11
+  },
+  {
+   "fieldname": "sec_state",
+   "fieldtype": "Section Break",
+   "label": "State",
+   "collapsible": 1,
+   "idx": 12
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Datetime",
+   "label": "Last Read",
+   "description": "Clear it to force the next scheduled read.",
+   "idx": 13
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Data",
+   "label": "Last Result",
+   "read_only": 1,
+   "idx": 14
+  },
+  {
+   "fieldname": "last_record_count",
+   "fieldtype": "Int",
+   "label": "Punches on Device",
+   "read_only": 1,
+   "idx": 15
+  },
+  {
+   "fieldname": "cb_dev2",
+   "fieldtype": "Column Break",
+   "idx": 16
+  },
+  {
+   "fieldname": "fail_count",
+   "fieldtype": "Int",
+   "label": "Failures in a Row",
+   "read_only": 1,
+   "idx": 17
+  },
+  {
+   "fieldname": "serial_number",
+   "fieldtype": "Data",
+   "label": "Serial Number",
+   "read_only": 1,
+   "idx": 18
+  },
+  {
+   "fieldname": "device_model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "read_only": 1,
+   "idx": 19
+  },
+  {
+   "fieldname": "sec_loc",
+   "fieldtype": "Section Break",
+   "label": "Location (Optional)",
+   "collapsible": 1,
+   "idx": 20
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "default": "0",
+   "precision": "6",
+   "idx": 21
+  },
+  {
+   "fieldname": "cb_dev3",
+   "fieldtype": "Column Break",
+   "idx": 22
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "default": "0",
+   "precision": "6",
+   "idx": 23
+  }
+ ],
+ "field_order": [
+  "device_id",
+  "ip",
+  "port",
+  "enabled",
+  "punch_direction",
+  "pull_frequency",
+  "cb_dev1",
+  "device_password",
+  "branch",
+  "clock_offset",
+  "force_udp",
+  "sec_state",
+  "last_run",
+  "last_status",
+  "last_record_count",
+  "cb_dev2",
+  "fail_count",
+  "serial_number",
+  "device_model",
+  "sec_loc",
+  "latitude",
+  "cb_dev3",
+  "longitude"
+ ],
+ "links": [],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "editable_grid": 0,
+ "modified": "2026-12-12 16:42:17.080349"
+}

@@ -1,0 +1,17 @@
+[project]
+name = "zkt_integration"
+authors = [{ name = "ZKT Integration contributors" }]
+description = "ZKTeco biometric attendance, a version 16 sidebar for version 15, automatic desk colours and one-click role duplication"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "pyzk>=0.9",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"

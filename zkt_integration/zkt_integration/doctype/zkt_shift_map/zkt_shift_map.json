@@ -1,0 +1,43 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "ZKT Integration",
+ "name": "ZKT Shift Map",
+ "owner": "Administrator",
+ "fields": [
+  {
+   "fieldname": "shift_type",
+   "fieldtype": "Autocomplete",
+   "label": "Shift Type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4,
+   "idx": 1
+  },
+  {
+   "fieldname": "devices",
+   "fieldtype": "Small Text",
+   "label": "Devices",
+   "in_list_view": 1,
+   "columns": 6,
+   "description": "Device names separated by commas. Empty = every enabled device.",
+   "idx": 2
+  }
+ ],
+ "field_order": [
+  "shift_type",
+  "devices"
+ ],
+ "links": [],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "modified": "2026-12-17 19:30:00.000000"
+}

@@ -1,0 +1,373 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "ZKT Integration",
+ "name": "ZKT Settings",
+ "owner": "Administrator",
+ "fields": [
+  {
+   "fieldname": "tab_devices",
+   "fieldtype": "Tab Break",
+   "label": "Devices",
+   "idx": 1
+  },
+  {
+   "fieldname": "status_html",
+   "fieldtype": "HTML",
+   "label": "Status",
+   "idx": 2
+  },
+  {
+   "fieldname": "devices",
+   "fieldtype": "Table",
+   "label": "Devices",
+   "options": "ZKT Device",
+   "idx": 3
+  },
+  {
+   "fieldname": "tab_sync",
+   "fieldtype": "Tab Break",
+   "label": "Sync",
+   "idx": 4
+  },
+  {
+   "fieldname": "sec_auto",
+   "fieldtype": "Section Break",
+   "label": "Automatic Sync",
+   "idx": 5
+  },
+  {
+   "fieldname": "auto_sync",
+   "fieldtype": "Check",
+   "label": "Automatic Sync",
+   "default": "1",
+   "description": "Read the devices in the background.",
+   "idx": 6
+  },
+  {
+   "fieldname": "sync_interval",
+   "fieldtype": "Select",
+   "label": "Every (Minutes)",
+   "options": "5\n10\n15\n30\n60\n120\n240",
+   "default": "15",
+   "depends_on": "auto_sync",
+   "idx": 7
+  },
+  {
+   "fieldname": "last_auto_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Automatic Sync",
+   "read_only": 1,
+   "idx": 8
+  },
+  {
+   "fieldname": "cb_auto",
+   "fieldtype": "Column Break",
+   "idx": 9
+  },
+  {
+   "fieldname": "active_hours",
+   "fieldtype": "Check",
+   "label": "Only During These Hours",
+   "default": "0",
+   "depends_on": "auto_sync",
+   "idx": 10
+  },
+  {
+   "fieldname": "sync_from",
+   "fieldtype": "Time",
+   "label": "From",
+   "depends_on": "eval:doc.auto_sync && doc.active_hours",
+   "idx": 11,
+   "default": "06:00:00"
+  },
+  {
+   "fieldname": "sync_to",
+   "fieldtype": "Time",
+   "label": "To",
+   "depends_on": "eval:doc.auto_sync && doc.active_hours",
+   "description": "Can pass midnight, e.g. 20:00 to 06:00.",
+   "idx": 12,
+   "default": "23:00:00"
+  },
+  {
+   "fieldname": "sec_reading",
+   "fieldtype": "Section Break",
+   "label": "Reading",
+   "idx": 13
+  },
+  {
+   "fieldname": "employee_field",
+   "fieldtype": "Select",
+   "label": "Match Employees By",
+   "options": "Attendance Device ID\nEmployee ID\nEmployee Number",
+   "default": "Attendance Device ID",
+   "description": "Which Employee field holds the user number shown on the device.",
+   "idx": 14
+  },
+  {
+   "fieldname": "only_active",
+   "fieldtype": "Check",
+   "label": "Only Active Employees",
+   "default": "1",
+   "idx": 15
+  },
+  {
+   "fieldname": "import_from",
+   "fieldtype": "Date",
+   "label": "Ignore Punches Before",
+   "description": "Useful on first sync, when a device holds years of punches.",
+   "idx": 16
+  },
+  {
+   "fieldname": "skip_future_punches",
+   "fieldtype": "Check",
+   "label": "Ignore Punches Dated in the Future",
+   "default": "1",
+   "description": "A device with a wrong clock can stamp punches ahead of today.",
+   "idx": 17
+  },
+  {
+   "fieldname": "cb_reading",
+   "fieldtype": "Column Break",
+   "idx": 18
+  },
+  {
+   "fieldname": "connection_timeout",
+   "fieldtype": "Int",
+   "label": "Connection Timeout (Seconds)",
+   "default": "10",
+   "idx": 19
+  },
+  {
+   "fieldname": "lock_while_reading",
+   "fieldtype": "Check",
+   "label": "Lock the Device While Reading",
+   "default": "1",
+   "description": "Nobody can punch during the few seconds of a read, so the log cannot tear.",
+   "idx": 20
+  },
+  {
+   "fieldname": "set_device_time",
+   "fieldtype": "Check",
+   "label": "Correct the Device Clock on Every Sync",
+   "default": "0",
+   "idx": 21
+  },
+  {
+   "fieldname": "skip_auto_attendance",
+   "fieldtype": "Check",
+   "label": "Skip Auto Attendance for Synced Check-ins",
+   "default": "0",
+   "idx": 22
+  },
+  {
+   "fieldname": "tab_rules",
+   "fieldtype": "Tab Break",
+   "label": "Punch Rules",
+   "idx": 23
+  },
+  {
+   "fieldname": "sec_rules",
+   "fieldtype": "Section Break",
+   "label": "IN / OUT",
+   "description": "Used when a device is set to AUTO and does not report a direction.",
+   "idx": 24
+  },
+  {
+   "fieldname": "repeat_window",
+   "fieldtype": "Int",
+   "label": "Ignore Repeat Press Within (Minutes)",
+   "default": "2",
+   "description": "A second press this soon is the same finger twice.",
+   "idx": 25
+  },
+  {
+   "fieldname": "open_shift_limit",
+   "fieldtype": "Int",
+   "label": "Open IN Expires After (Hours)",
+   "default": "14",
+   "description": "An IN older than this was never closed; the next punch starts a new IN.",
+   "idx": 26
+  },
+  {
+   "fieldname": "new_day_starts_in",
+   "fieldtype": "Check",
+   "label": "First Punch of Each Day Is IN",
+   "default": "0",
+   "description": "Turn off for night shifts that cross midnight.",
+   "idx": 27
+  },
+  {
+   "fieldname": "cb_rules",
+   "fieldtype": "Column Break",
+   "idx": 28
+  },
+  {
+   "fieldname": "in_codes",
+   "fieldtype": "Data",
+   "label": "Device Codes Meaning IN",
+   "default": "0, 4",
+   "idx": 29
+  },
+  {
+   "fieldname": "out_codes",
+   "fieldtype": "Data",
+   "label": "Device Codes Meaning OUT",
+   "default": "1, 5",
+   "idx": 30
+  },
+  {
+   "fieldname": "tab_shift",
+   "fieldtype": "Tab Break",
+   "label": "Shifts",
+   "idx": 31
+  },
+  {
+   "fieldname": "update_shift_sync",
+   "fieldtype": "Check",
+   "label": "Update Last Sync of Checkin on Shift Types",
+   "default": "1",
+   "description": "Auto attendance only marks up to that moment. It moves only when every linked device was read.",
+   "idx": 32
+  },
+  {
+   "fieldname": "shift_map",
+   "fieldtype": "Table",
+   "label": "Shift Types",
+   "depends_on": "update_shift_sync",
+   "options": "ZKT Shift Map",
+   "idx": 33
+  },
+  {
+   "fieldname": "tab_log",
+   "fieldtype": "Tab Break",
+   "label": "Log & Alerts",
+   "idx": 34
+  },
+  {
+   "fieldname": "sec_log",
+   "fieldtype": "Section Break",
+   "label": "Activity Log",
+   "idx": 35
+  },
+  {
+   "fieldname": "log_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Log For (Days)",
+   "default": "30",
+   "description": "0 = keep forever.",
+   "idx": 36
+  },
+  {
+   "fieldname": "detailed_log",
+   "fieldtype": "Check",
+   "label": "Detailed Log",
+   "default": "0",
+   "description": "Also record routine lines and every refused punch.",
+   "idx": 37
+  },
+  {
+   "fieldname": "cb_log",
+   "fieldtype": "Column Break",
+   "idx": 38
+  },
+  {
+   "fieldname": "alert_after_failures",
+   "fieldtype": "Int",
+   "label": "Alert After Failed Syncs in a Row",
+   "default": "3",
+   "description": "0 = no alerts.",
+   "idx": 39
+  },
+  {
+   "fieldname": "alert_role",
+   "fieldtype": "Link",
+   "label": "Alert Users With Role",
+   "default": "System Manager",
+   "options": "Role",
+   "idx": 40
+  },
+  {
+   "fieldname": "defaults_set",
+   "fieldtype": "Check",
+   "label": "Defaults Set",
+   "hidden": 1,
+   "idx": 41
+  }
+ ],
+ "field_order": [
+  "tab_devices",
+  "status_html",
+  "devices",
+  "tab_sync",
+  "sec_auto",
+  "auto_sync",
+  "sync_interval",
+  "last_auto_sync",
+  "cb_auto",
+  "active_hours",
+  "sync_from",
+  "sync_to",
+  "sec_reading",
+  "employee_field",
+  "only_active",
+  "import_from",
+  "skip_future_punches",
+  "cb_reading",
+  "connection_timeout",
+  "lock_while_reading",
+  "set_device_time",
+  "skip_auto_attendance",
+  "tab_rules",
+  "sec_rules",
+  "repeat_window",
+  "open_shift_limit",
+  "new_day_starts_in",
+  "cb_rules",
+  "in_codes",
+  "out_codes",
+  "tab_shift",
+  "update_shift_sync",
+  "shift_map",
+  "tab_log",
+  "sec_log",
+  "log_retention_days",
+  "detailed_log",
+  "cb_log",
+  "alert_after_failures",
+  "alert_role",
+  "defaults_set"
+ ],
+ "links": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "hide_toolbar": 0,
+ "track_changes": 1,
+ "modified": "2026-12-17 19:30:00.000000"
+}

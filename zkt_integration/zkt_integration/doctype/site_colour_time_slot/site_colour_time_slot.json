@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "creation": "2026-12-17 19:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "from_time",
+  "colour",
+  "custom_colour"
+ ],
+ "fields": [
+  {
+   "fieldname": "from_time",
+   "fieldtype": "Time",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Select",
+   "label": "Colour",
+   "options": "Red\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey\nCustom",
+   "reqd": 1,
+   "in_list_view": 1,
+   "idx": 2
+  },
+  {
+   "fieldname": "custom_colour",
+   "fieldtype": "Color",
+   "label": "Custom Colour",
+   "depends_on": "eval:doc.colour=='Custom'",
+   "mandatory_depends_on": "eval:doc.colour=='Custom'",
+   "in_list_view": 1,
+   "columns": 2,
+   "idx": 3
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-17 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ZKT Integration",
+ "name": "Site Colour Time Slot",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,1663 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "ZKT Integration",
+ "name": "Site Colour Settings",
+ "owner": "Administrator",
+ "fields": [
+  {
+   "fieldname": "tab_colour",
+   "fieldtype": "Tab Break",
+   "label": "Colour",
+   "idx": 1
+  },
+  {
+   "fieldname": "sec_main",
+   "fieldtype": "Section Break",
+   "idx": 2
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Colour This Site",
+   "default": "0",
+   "description": "Tint the desk. Use it to mark a test system, or simply to give every day its own colour.",
+   "idx": 3
+  },
+  {
+   "fieldname": "swatches",
+   "fieldtype": "HTML",
+   "label": "Swatches",
+   "idx": 4
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Select",
+   "label": "Colour",
+   "options": "Red\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey\nCustom",
+   "default": "Red",
+   "idx": 5,
+   "description": "Used when Automatic is off, and for any day that has no colour of its own."
+  },
+  {
+   "fieldname": "custom_colour",
+   "fieldtype": "Color",
+   "label": "Custom Colour",
+   "depends_on": "eval:doc.colour=='Custom'",
+   "idx": 6
+  },
+  {
+   "fieldname": "cb_main",
+   "fieldtype": "Column Break",
+   "idx": 7
+  },
+  {
+   "fieldname": "intensity",
+   "fieldtype": "Select",
+   "label": "Strength",
+   "options": "Very Light\nLight\nMedium\nStrong",
+   "default": "Light",
+   "idx": 8
+  },
+  {
+   "fieldname": "apply_to",
+   "fieldtype": "Select",
+   "label": "Where",
+   "options": "Whole Desk\nSidebar and Header\nSidebar Only\nPage Header Only\nPage Background Only\nChoose Parts",
+   "default": "Whole Desk",
+   "description": "Choose Parts lets you pick each part of the screen.",
+   "idx": 9
+  },
+  {
+   "fieldname": "dark_mode",
+   "fieldtype": "Select",
+   "label": "Dark Theme",
+   "options": "Tint dark theme too\nLeave dark theme alone",
+   "default": "Tint dark theme too",
+   "idx": 10
+  },
+  {
+   "fieldname": "tint_buttons",
+   "fieldtype": "Check",
+   "label": "Buttons Follow the Colour",
+   "default": "0",
+   "description": "Main buttons take a readable shade of the colour.",
+   "idx": 11
+  },
+  {
+   "fieldname": "stripes",
+   "fieldtype": "Check",
+   "label": "Faint Diagonal Stripes",
+   "default": "0",
+   "description": "A second signal besides colour, for colour-blind users.",
+   "idx": 12
+  },
+  {
+   "fieldname": "accent_line",
+   "fieldtype": "Check",
+   "label": "Coloured Line Under the Page Header",
+   "default": "0",
+   "description": "A thin line in the desk colour, even where the colour is light.",
+   "idx": 13
+  },
+  {
+   "fieldname": "tint_active",
+   "fieldtype": "Check",
+   "label": "Selected Item in the Desk Colour",
+   "default": "0",
+   "description": "The workspace or menu item you are on is marked in the colour instead of white.",
+   "idx": 14
+  },
+  {
+   "fieldname": "sec_parts",
+   "fieldtype": "Section Break",
+   "label": "Parts to Colour",
+   "depends_on": "eval:doc.apply_to=='Choose Parts'",
+   "idx": 15
+  },
+  {
+   "fieldname": "tint_sidebar",
+   "fieldtype": "Check",
+   "label": "Sidebar",
+   "default": "1",
+   "idx": 16
+  },
+  {
+   "fieldname": "tint_header",
+   "fieldtype": "Check",
+   "label": "Page Header",
+   "default": "1",
+   "idx": 17
+  },
+  {
+   "fieldname": "tint_page",
+   "fieldtype": "Check",
+   "label": "Page Background",
+   "default": "1",
+   "idx": 18
+  },
+  {
+   "fieldname": "cb_parts",
+   "fieldtype": "Column Break",
+   "idx": 19
+  },
+  {
+   "fieldname": "tint_cards",
+   "fieldtype": "Check",
+   "label": "Forms and Cards",
+   "default": "1",
+   "description": "The white areas that hold fields and lists.",
+   "idx": 20
+  },
+  {
+   "fieldname": "tint_controls",
+   "fieldtype": "Check",
+   "label": "Inputs and Grey Buttons",
+   "default": "1",
+   "idx": 21
+  },
+  {
+   "fieldname": "tint_dialogs",
+   "fieldtype": "Check",
+   "label": "Dialogs and Menus",
+   "default": "0",
+   "idx": 22
+  },
+  {
+   "fieldname": "tab_auto",
+   "fieldtype": "Tab Break",
+   "label": "Automatic",
+   "idx": 23
+  },
+  {
+   "fieldname": "sec_auto",
+   "fieldtype": "Section Break",
+   "idx": 24
+  },
+  {
+   "fieldname": "auto_enabled",
+   "fieldtype": "Check",
+   "label": "Change the Colour Automatically",
+   "default": "0",
+   "description": "Every user switches at the same moment, without reloading.",
+   "idx": 25
+  },
+  {
+   "fieldname": "auto_mode",
+   "fieldtype": "Select",
+   "label": "Pattern",
+   "options": "Rotate Through Colours\nBy Day of the Week\nBy Time of Day\nBy Month",
+   "default": "Rotate Through Colours",
+   "depends_on": "eval:doc.auto_enabled",
+   "idx": 26
+  },
+  {
+   "fieldname": "cb_auto",
+   "fieldtype": "Column Break",
+   "idx": 27
+  },
+  {
+   "fieldname": "forecast",
+   "fieldtype": "HTML",
+   "label": "Forecast",
+   "depends_on": "eval:doc.auto_enabled",
+   "idx": 28
+  },
+  {
+   "fieldname": "sec_rotate",
+   "fieldtype": "Section Break",
+   "label": "Rotation",
+   "depends_on": "eval:doc.auto_enabled && doc.auto_mode=='Rotate Through Colours'",
+   "idx": 29
+  },
+  {
+   "fieldname": "rotate_every",
+   "fieldtype": "Select",
+   "label": "Change Every",
+   "options": "Hour\n4 Hours\n12 Hours\nDay\nWeek\nMonth",
+   "default": "Day",
+   "idx": 30
+  },
+  {
+   "fieldname": "change_at",
+   "fieldtype": "Time",
+   "label": "Change At",
+   "default": "00:00:00",
+   "depends_on": "eval:['Day','Week','Month'].includes(doc.rotate_every)",
+   "description": "Server time. For example 06:00, so a night shift keeps one colour.",
+   "idx": 31
+  },
+  {
+   "fieldname": "rotation_start",
+   "fieldtype": "Date",
+   "label": "Counting From",
+   "description": "The first day of the rotation.",
+   "idx": 32
+  },
+  {
+   "fieldname": "cb_rotate",
+   "fieldtype": "Column Break",
+   "idx": 33
+  },
+  {
+   "fieldname": "colour_set",
+   "fieldtype": "Select",
+   "label": "Colours to Use",
+   "options": "All Colours\nWarm\nCool\nNature\nJewel\nCalm\nMy Own Selection\nEndless (a new colour every time)",
+   "default": "All Colours",
+   "idx": 34
+  },
+  {
+   "fieldname": "rotation_order",
+   "fieldtype": "Select",
+   "label": "Order",
+   "options": "Strong Contrast Each Time\nShuffled, No Repeats\nIn Order",
+   "default": "Strong Contrast Each Time",
+   "depends_on": "eval:doc.colour_set!='Endless (a new colour every time)'",
+   "description": "Strong Contrast makes each change easy to notice.",
+   "idx": 35
+  },
+  {
+   "fieldname": "own_picker",
+   "fieldtype": "HTML",
+   "label": "Own Picker",
+   "depends_on": "eval:doc.colour_set=='My Own Selection'",
+   "idx": 36
+  },
+  {
+   "fieldname": "own_colours",
+   "fieldtype": "Small Text",
+   "label": "My Colours",
+   "depends_on": "eval:doc.colour_set=='My Own Selection'",
+   "description": "Click the colours above, or type names and hex codes: Teal, Amber, #336699",
+   "idx": 37
+  },
+  {
+   "fieldname": "rotation_skip",
+   "fieldtype": "Int",
+   "label": "Rotation Skip",
+   "hidden": 1,
+   "default": "0",
+   "idx": 38
+  },
+  {
+   "fieldname": "sec_week",
+   "fieldtype": "Section Break",
+   "label": "Colour for Each Day",
+   "depends_on": "eval:doc.auto_enabled && doc.auto_mode=='By Day of the Week'",
+   "idx": 39
+  },
+  {
+   "fieldname": "monday",
+   "fieldtype": "Select",
+   "label": "Monday",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Blue",
+   "idx": 40
+  },
+  {
+   "fieldname": "tuesday",
+   "fieldtype": "Select",
+   "label": "Tuesday",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Teal",
+   "idx": 41
+  },
+  {
+   "fieldname": "wednesday",
+   "fieldtype": "Select",
+   "label": "Wednesday",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Emerald",
+   "idx": 42
+  },
+  {
+   "fieldname": "thursday",
+   "fieldtype": "Select",
+   "label": "Thursday",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Amber",
+   "idx": 43
+  },
+  {
+   "fieldname": "cb_week",
+   "fieldtype": "Column Break",
+   "idx": 44
+  },
+  {
+   "fieldname": "friday",
+   "fieldtype": "Select",
+   "label": "Friday",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Violet",
+   "idx": 45
+  },
+  {
+   "fieldname": "saturday",
+   "fieldtype": "Select",
+   "label": "Saturday",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Slate",
+   "idx": 46
+  },
+  {
+   "fieldname": "sunday",
+   "fieldtype": "Select",
+   "label": "Sunday",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Stone",
+   "idx": 47
+  },
+  {
+   "fieldname": "sec_month",
+   "fieldtype": "Section Break",
+   "label": "Colour for Each Month",
+   "depends_on": "eval:doc.auto_enabled && doc.auto_mode=='By Month'",
+   "idx": 48
+  },
+  {
+   "fieldname": "january",
+   "fieldtype": "Select",
+   "label": "January",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Sky",
+   "idx": 49
+  },
+  {
+   "fieldname": "february",
+   "fieldtype": "Select",
+   "label": "February",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Blue",
+   "idx": 50
+  },
+  {
+   "fieldname": "march",
+   "fieldtype": "Select",
+   "label": "March",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Emerald",
+   "idx": 51
+  },
+  {
+   "fieldname": "april",
+   "fieldtype": "Select",
+   "label": "April",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Green",
+   "idx": 52
+  },
+  {
+   "fieldname": "cb_month_4",
+   "fieldtype": "Column Break",
+   "idx": 53
+  },
+  {
+   "fieldname": "may",
+   "fieldtype": "Select",
+   "label": "May",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Lime",
+   "idx": 54
+  },
+  {
+   "fieldname": "june",
+   "fieldtype": "Select",
+   "label": "June",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Yellow",
+   "idx": 55
+  },
+  {
+   "fieldname": "july",
+   "fieldtype": "Select",
+   "label": "July",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Amber",
+   "idx": 56
+  },
+  {
+   "fieldname": "august",
+   "fieldtype": "Select",
+   "label": "August",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Orange",
+   "idx": 57
+  },
+  {
+   "fieldname": "cb_month_8",
+   "fieldtype": "Column Break",
+   "idx": 58
+  },
+  {
+   "fieldname": "september",
+   "fieldtype": "Select",
+   "label": "September",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Brown",
+   "idx": 59
+  },
+  {
+   "fieldname": "october",
+   "fieldtype": "Select",
+   "label": "October",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Red",
+   "idx": 60
+  },
+  {
+   "fieldname": "november",
+   "fieldtype": "Select",
+   "label": "November",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Violet",
+   "idx": 61
+  },
+  {
+   "fieldname": "december",
+   "fieldtype": "Select",
+   "label": "December",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "default": "Indigo",
+   "idx": 62
+  },
+  {
+   "fieldname": "sec_clock",
+   "fieldtype": "Section Break",
+   "label": "Colour by Time of Day",
+   "depends_on": "eval:doc.auto_enabled && doc.auto_mode=='By Time of Day'",
+   "idx": 63
+  },
+  {
+   "fieldname": "time_slots",
+   "fieldtype": "Table",
+   "label": "Time Slots",
+   "options": "Site Colour Time Slot",
+   "description": "Each colour stays until the next row starts. The last one carries on past midnight.",
+   "idx": 64
+  },
+  {
+   "fieldname": "sec_special",
+   "fieldtype": "Section Break",
+   "label": "Special Days",
+   "depends_on": "eval:doc.auto_enabled",
+   "description": "These win over the pattern above, for example a national day or year-end closing.",
+   "idx": 65
+  },
+  {
+   "fieldname": "special_days",
+   "fieldtype": "Table",
+   "label": "Special Days",
+   "options": "Site Colour Special Day",
+   "idx": 66
+  },
+  {
+   "fieldname": "sec_dark",
+   "fieldtype": "Section Break",
+   "label": "Dark Theme at Night",
+   "depends_on": "eval:doc.auto_enabled",
+   "idx": 67
+  },
+  {
+   "fieldname": "auto_dark",
+   "fieldtype": "Check",
+   "label": "Switch to the Dark Theme at Night",
+   "default": "0",
+   "description": "Each user returns to their own theme in the morning, and can still change it by hand at any time.",
+   "idx": 68
+  },
+  {
+   "fieldname": "cb_dark",
+   "fieldtype": "Column Break",
+   "idx": 69
+  },
+  {
+   "fieldname": "dark_from",
+   "fieldtype": "Time",
+   "label": "From",
+   "default": "19:00:00",
+   "depends_on": "auto_dark",
+   "idx": 70
+  },
+  {
+   "fieldname": "dark_to",
+   "fieldtype": "Time",
+   "label": "To",
+   "default": "06:00:00",
+   "depends_on": "auto_dark",
+   "idx": 71
+  },
+  {
+   "fieldname": "sec_weekend",
+   "fieldtype": "Section Break",
+   "label": "Weekends",
+   "depends_on": "eval:doc.auto_enabled",
+   "description": "One colour on days off, whatever the pattern. Special days still win.",
+   "idx": 72
+  },
+  {
+   "fieldname": "weekend_colour",
+   "fieldtype": "Select",
+   "label": "Weekend Colour",
+   "options": "\nRed\nRose\nPink\nFuchsia\nPurple\nViolet\nIndigo\nBlue\nSky\nCyan\nTeal\nEmerald\nGreen\nLime\nYellow\nAmber\nOrange\nBrown\nStone\nSlate\nGrey",
+   "description": "Empty: weekends follow the pattern.",
+   "idx": 73
+  },
+  {
+   "fieldname": "cb_weekend",
+   "fieldtype": "Column Break",
+   "idx": 74
+  },
+  {
+   "fieldname": "weekend_days",
+   "fieldtype": "Select",
+   "label": "Days Off",
+   "options": "Saturday and Sunday\nFriday and Saturday\nSunday\nFriday",
+   "default": "Saturday and Sunday",
+   "depends_on": "weekend_colour",
+   "idx": 75
+  },
+  {
+   "fieldname": "tab_sidebar",
+   "fieldtype": "Tab Break",
+   "label": "Sidebar",
+   "idx": 76
+  },
+  {
+   "fieldname": "sec_sidebar",
+   "fieldtype": "Section Break",
+   "description": "For version 15. Version 16 already has this sidebar, so these settings do nothing there.",
+   "idx": 77
+  },
+  {
+   "fieldname": "sidebar_enabled",
+   "fieldtype": "Check",
+   "label": "Use the Version 16 Sidebar",
+   "default": "1",
+   "idx": 78
+  },
+  {
+   "fieldname": "sidebar_style",
+   "fieldtype": "Select",
+   "label": "Style",
+   "options": "Icon Rail and Menu\nSingle List",
+   "default": "Icon Rail and Menu",
+   "depends_on": "sidebar_enabled",
+   "description": "Icon Rail and Menu is the version 16 layout. Single List shows every workspace by name in one column.",
+   "idx": 79
+  },
+  {
+   "fieldname": "sidebar_start",
+   "fieldtype": "Select",
+   "label": "First Visit",
+   "options": "Open\nCollapsed",
+   "default": "Open",
+   "depends_on": "sidebar_enabled",
+   "description": "After that, each browser remembers what the user chose.",
+   "idx": 80
+  },
+  {
+   "fieldname": "cb_sidebar",
+   "fieldtype": "Column Break",
+   "idx": 81
+  },
+  {
+   "fieldname": "sidebar_width",
+   "fieldtype": "Int",
+   "label": "Width in Pixels",
+   "default": "224",
+   "depends_on": "sidebar_enabled",
+   "description": "Between 200 and 320. Version 16 uses 224.",
+   "idx": 82
+  },
+  {
+   "fieldname": "form_sidebar_right",
+   "fieldtype": "Check",
+   "label": "Form Details on the Right",
+   "default": "1",
+   "depends_on": "sidebar_enabled",
+   "description": "Attachments, assignments and tags, where version 16 puts them.",
+   "idx": 83
+  },
+  {
+   "fieldname": "keep_top_bar",
+   "fieldtype": "Check",
+   "label": "Keep the Version 15 Top Bar",
+   "default": "0",
+   "depends_on": "sidebar_enabled",
+   "description": "Version 16 has none. Turn this on if another app adds its own buttons there.",
+   "idx": 84
+  },
+  {
+   "fieldname": "setup_check",
+   "fieldtype": "HTML",
+   "label": "Setup Check",
+   "depends_on": "eval:doc.sidebar_enabled",
+   "idx": 85
+  },
+  {
+   "fieldname": "sec_look",
+   "fieldtype": "Section Break",
+   "label": "Look and Spacing",
+   "depends_on": "eval:doc.sidebar_enabled",
+   "idx": 86
+  },
+  {
+   "fieldname": "sidebar_spacing",
+   "fieldtype": "Select",
+   "label": "Space Between Items",
+   "options": "Compact\nNormal\nComfortable\nSpacious",
+   "default": "Normal",
+   "description": "Normal is version 16. Applies to the icons in the rail and the rows of the menu.",
+   "idx": 87
+  },
+  {
+   "fieldname": "header_gap",
+   "fieldtype": "Int",
+   "label": "Space Below the Title (px)",
+   "default": "4",
+   "description": "0 to 40.",
+   "idx": 88
+  },
+  {
+   "fieldname": "sidebar_icon_size",
+   "fieldtype": "Select",
+   "label": "Icon Size",
+   "options": "Small\nNormal\nLarge",
+   "default": "Normal",
+   "idx": 89
+  },
+  {
+   "fieldname": "sidebar_font_size",
+   "fieldtype": "Select",
+   "label": "Text Size",
+   "options": "Small\nNormal\nLarge",
+   "default": "Normal",
+   "idx": 90
+  },
+  {
+   "fieldname": "cb_look",
+   "fieldtype": "Column Break",
+   "idx": 91
+  },
+  {
+   "fieldname": "sidebar_colour",
+   "fieldtype": "Select",
+   "label": "Sidebar Colour",
+   "options": "Follow the Desk Colour\nPlain\nDark",
+   "default": "Follow the Desk Colour",
+   "idx": 92
+  },
+  {
+   "fieldname": "show_icons",
+   "fieldtype": "Check",
+   "label": "Icons in the Menu",
+   "default": "1",
+   "idx": 93
+  },
+  {
+   "fieldname": "show_section_titles",
+   "fieldtype": "Check",
+   "label": "Personal and Public Titles",
+   "default": "1",
+   "depends_on": "eval:doc.sidebar_style=='Single List'",
+   "idx": 94
+  },
+  {
+   "fieldname": "open_groups",
+   "fieldtype": "Check",
+   "label": "Open Every Group at First",
+   "default": "0",
+   "description": "Otherwise only the group of the page you are on opens.",
+   "idx": 95
+  },
+  {
+   "fieldname": "peek_on_hover",
+   "fieldtype": "Check",
+   "label": "Open on Hover When Collapsed (Single List)",
+   "default": "1",
+   "description": "Pointing at the collapsed sidebar shows it in full over the page, without moving the page.",
+   "idx": 96,
+   "depends_on": "eval:doc.sidebar_style=='Single List'"
+  },
+  {
+   "fieldname": "hide_scrollbar",
+   "fieldtype": "Check",
+   "label": "Hide the Scrollbar",
+   "default": "0",
+   "description": "The sidebar still scrolls with the mouse wheel.",
+   "idx": 97
+  },
+  {
+   "fieldname": "sec_brand",
+   "fieldtype": "Section Break",
+   "label": "Title and Content",
+   "depends_on": "eval:doc.sidebar_enabled",
+   "idx": 98
+  },
+  {
+   "fieldname": "sidebar_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "description": "Leave empty for the company name. In the Icon Rail style it is shown when you point at the logo.",
+   "idx": 99
+  },
+  {
+   "fieldname": "sidebar_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo",
+   "description": "Leave empty for the site logo.",
+   "idx": 100,
+   "make_attachment_public": 1
+  },
+  {
+   "fieldname": "sidebar_footer",
+   "fieldtype": "Data",
+   "label": "Footer Text",
+   "description": "A short line at the foot of the sidebar, e.g. a phone number for support.",
+   "idx": 101
+  },
+  {
+   "fieldname": "cb_brand",
+   "fieldtype": "Column Break",
+   "idx": 102
+  },
+  {
+   "fieldname": "hidden_workspaces",
+   "fieldtype": "Table MultiSelect",
+   "label": "Workspaces Not in the Sidebar",
+   "options": "Site Colour Workspace",
+   "description": "They still open from links and search.",
+   "idx": 103
+  },
+  {
+   "fieldname": "pinned_workspaces",
+   "fieldtype": "Table MultiSelect",
+   "label": "Workspaces at the Top",
+   "options": "Site Colour Workspace",
+   "description": "Shown first, in this order.",
+   "idx": 104
+  },
+  {
+   "fieldname": "collapse_shortcut",
+   "fieldtype": "Check",
+   "label": "Ctrl+\\ Opens and Collapses the Sidebar",
+   "default": "1",
+   "idx": 105
+  },
+  {
+   "fieldname": "show_search",
+   "fieldtype": "Check",
+   "label": "Search in the Sidebar",
+   "default": "1",
+   "depends_on": "eval:!doc.keep_top_bar",
+   "idx": 106
+  },
+  {
+   "fieldname": "show_notifications",
+   "fieldtype": "Check",
+   "label": "Notifications in the Sidebar",
+   "default": "1",
+   "depends_on": "eval:!doc.keep_top_bar",
+   "idx": 107
+  },
+  {
+   "fieldname": "tab_label",
+   "fieldtype": "Tab Break",
+   "label": "Label and Rules",
+   "idx": 108
+  },
+  {
+   "fieldname": "sec_label",
+   "fieldtype": "Section Break",
+   "label": "Label",
+   "idx": 109
+  },
+  {
+   "fieldname": "show_label",
+   "fieldtype": "Check",
+   "label": "Show a Label",
+   "default": "0",
+   "idx": 110
+  },
+  {
+   "fieldname": "label_text",
+   "fieldtype": "Data",
+   "label": "Label Text",
+   "default": "TEST SYSTEM",
+   "depends_on": "show_label",
+   "idx": 111
+  },
+  {
+   "fieldname": "label_style",
+   "fieldtype": "Select",
+   "label": "Label Style",
+   "options": "Pill\nCorner Ribbon\nTop Strip",
+   "default": "Pill",
+   "depends_on": "show_label",
+   "idx": 112
+  },
+  {
+   "fieldname": "label_position",
+   "fieldtype": "Select",
+   "label": "Label Position",
+   "options": "Top Centre\nTop Left\nTop Right\nBottom Left\nBottom Right",
+   "default": "Top Centre",
+   "depends_on": "eval:doc.show_label && doc.label_style=='Pill'",
+   "idx": 113
+  },
+  {
+   "fieldname": "label_colour",
+   "fieldtype": "Color",
+   "label": "Label Colour",
+   "depends_on": "show_label",
+   "description": "Empty: a readable shade of the desk colour.",
+   "idx": 114
+  },
+  {
+   "fieldname": "label_pulse",
+   "fieldtype": "Check",
+   "label": "Pulse Gently",
+   "default": "0",
+   "depends_on": "show_label",
+   "description": "Draws the eye without getting in the way.",
+   "idx": 115
+  },
+  {
+   "fieldname": "cb_label",
+   "fieldtype": "Column Break",
+   "idx": 116
+  },
+  {
+   "fieldname": "title_prefix",
+   "fieldtype": "Data",
+   "label": "Browser Tab Prefix",
+   "description": "e.g. [TEST] - added in front of every tab title.",
+   "idx": 117
+  },
+  {
+   "fieldname": "tint_favicon",
+   "fieldtype": "Check",
+   "label": "Colour the Tab Icon",
+   "default": "0",
+   "idx": 118
+  },
+  {
+   "fieldname": "sec_watermark",
+   "fieldtype": "Section Break",
+   "label": "Watermark",
+   "description": "Large faint text across every page, so a screenshot of a test system cannot pass for the live one.",
+   "idx": 119
+  },
+  {
+   "fieldname": "show_watermark",
+   "fieldtype": "Check",
+   "label": "Show a Watermark",
+   "default": "0",
+   "idx": 120
+  },
+  {
+   "fieldname": "watermark_text",
+   "fieldtype": "Data",
+   "label": "Watermark Text",
+   "depends_on": "show_watermark",
+   "description": "Empty: the label text.",
+   "idx": 121
+  },
+  {
+   "fieldname": "cb_watermark",
+   "fieldtype": "Column Break",
+   "idx": 122
+  },
+  {
+   "fieldname": "watermark_strength",
+   "fieldtype": "Select",
+   "label": "Strength",
+   "options": "Faint\nLight\nMedium",
+   "default": "Faint",
+   "depends_on": "show_watermark",
+   "idx": 123
+  },
+  {
+   "fieldname": "sec_notice",
+   "fieldtype": "Section Break",
+   "label": "Notice for Everyone",
+   "description": "A message bar above every page, for example planned downtime. Shown even when the colour is off.",
+   "idx": 124
+  },
+  {
+   "fieldname": "show_notice",
+   "fieldtype": "Check",
+   "label": "Show a Notice",
+   "default": "0",
+   "idx": 125
+  },
+  {
+   "fieldname": "notice_text",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "depends_on": "show_notice",
+   "mandatory_depends_on": "show_notice",
+   "idx": 126
+  },
+  {
+   "fieldname": "notice_kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Info\nWarning\nSuccess\nDanger",
+   "default": "Info",
+   "depends_on": "show_notice",
+   "idx": 127
+  },
+  {
+   "fieldname": "cb_notice",
+   "fieldtype": "Column Break",
+   "idx": 128
+  },
+  {
+   "fieldname": "notice_from",
+   "fieldtype": "Datetime",
+   "label": "Show From",
+   "depends_on": "show_notice",
+   "description": "Empty: now.",
+   "idx": 129
+  },
+  {
+   "fieldname": "notice_to",
+   "fieldtype": "Datetime",
+   "label": "Show Until",
+   "depends_on": "show_notice",
+   "description": "Empty: until you turn it off.",
+   "idx": 130
+  },
+  {
+   "fieldname": "notice_dismissible",
+   "fieldtype": "Check",
+   "label": "Users Can Close It",
+   "default": "1",
+   "depends_on": "show_notice",
+   "description": "A changed message shows again.",
+   "idx": 131
+  },
+  {
+   "fieldname": "notice_link",
+   "fieldtype": "Data",
+   "label": "Link",
+   "depends_on": "show_notice",
+   "description": "Optional, e.g. /app/note/Downtime or https://...",
+   "idx": 132
+  },
+  {
+   "fieldname": "notice_link_text",
+   "fieldtype": "Data",
+   "label": "Link Text",
+   "default": "Read more",
+   "depends_on": "eval:doc.show_notice && doc.notice_link",
+   "idx": 133
+  },
+  {
+   "fieldname": "notice_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Notice Only for These Roles",
+   "options": "Site Colour Role",
+   "depends_on": "show_notice",
+   "description": "Empty: everyone.",
+   "idx": 134
+  },
+  {
+   "fieldname": "sec_rule",
+   "fieldtype": "Section Break",
+   "label": "When and for Whom",
+   "idx": 135
+  },
+  {
+   "fieldname": "when_to_apply",
+   "fieldtype": "Select",
+   "label": "When",
+   "options": "Always\nOnly in Developer Mode\nOnly when the site address contains\nExcept when the site address contains",
+   "default": "Always",
+   "idx": 136
+  },
+  {
+   "fieldname": "url_match",
+   "fieldtype": "Data",
+   "label": "Text in Site Address",
+   "depends_on": "eval:(doc.when_to_apply||'').indexOf('contains')>-1",
+   "description": "e.g. test, staging or uat",
+   "idx": 137
+  },
+  {
+   "fieldname": "cb_rule",
+   "fieldtype": "Column Break",
+   "idx": 138
+  },
+  {
+   "fieldname": "show_to",
+   "fieldtype": "Select",
+   "label": "Show To",
+   "options": "Everyone\nSystem Managers only\nEveryone except System Managers",
+   "default": "Everyone",
+   "idx": 139
+  },
+  {
+   "fieldname": "sec_rule_more",
+   "fieldtype": "Section Break",
+   "label": "More Rules",
+   "description": "For the colour, label, watermark and tab prefix.",
+   "idx": 140
+  },
+  {
+   "fieldname": "only_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Only for These Roles",
+   "options": "Site Colour Role",
+   "description": "Empty: every role.",
+   "idx": 141
+  },
+  {
+   "fieldname": "skip_users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Never for These Users",
+   "options": "Site Colour User",
+   "idx": 142
+  },
+  {
+   "fieldname": "cb_rule_more",
+   "fieldtype": "Column Break",
+   "idx": 143
+  },
+  {
+   "fieldname": "active_from",
+   "fieldtype": "Date",
+   "label": "Only From",
+   "idx": 144
+  },
+  {
+   "fieldname": "active_to",
+   "fieldtype": "Date",
+   "label": "Only Until",
+   "description": "Empty dates mean no limit.",
+   "idx": 145
+  },
+  {
+   "fieldname": "tab_tables",
+   "fieldtype": "Tab Break",
+   "label": "Tables and Lists",
+   "idx": 146
+  },
+  {
+   "fieldname": "sec_tables",
+   "fieldtype": "Section Break",
+   "label": "Tables in Forms",
+   "description": "Like version 16: any number of columns, widths in pixels, sticky columns and a scrollbar under wide tables. Each user picks columns, widths and sticky columns with the gear at the end of a table's heading. Version 15 only: version 16 has this built in.",
+   "idx": 147
+  },
+  {
+   "fieldname": "wide_tables",
+   "fieldtype": "Check",
+   "label": "Wide Tables",
+   "default": "1",
+   "description": "Any number of columns, a scrollbar when they do not fit",
+   "idx": 148
+  },
+  {
+   "fieldname": "table_resize",
+   "fieldtype": "Check",
+   "label": "Drag to Resize Columns",
+   "default": "1",
+   "depends_on": "wide_tables",
+   "description": "Drag the edge of a column heading; double-click it for the usual width",
+   "idx": 149
+  },
+  {
+   "fieldname": "table_pin_index",
+   "fieldtype": "Check",
+   "label": "Keep Row Number and Edit Button in View",
+   "default": "1",
+   "depends_on": "wide_tables",
+   "description": "The check box, the row number and the edit button stay put when the table scrolls sideways",
+   "idx": 150
+  },
+  {
+   "fieldname": "cb_tables",
+   "fieldtype": "Column Break",
+   "idx": 151
+  },
+  {
+   "fieldname": "table_wrap",
+   "fieldtype": "Check",
+   "label": "Show Long Text in Full",
+   "default": "0",
+   "depends_on": "wide_tables",
+   "description": "Long text wraps onto more lines instead of being cut off",
+   "idx": 152
+  },
+  {
+   "fieldname": "table_zebra",
+   "fieldtype": "Check",
+   "label": "Striped Rows",
+   "default": "0",
+   "depends_on": "wide_tables",
+   "idx": 153
+  },
+  {
+   "fieldname": "sec_table_width",
+   "fieldtype": "Section Break",
+   "label": "Column Widths",
+   "depends_on": "wide_tables",
+   "collapsible": 1,
+   "idx": 154
+  },
+  {
+   "fieldname": "table_default_width",
+   "fieldtype": "Int",
+   "label": "Usual Width (px)",
+   "default": "140",
+   "non_negative": 1,
+   "description": "For text and links. Numbers, dates and check boxes have their own usual widths.",
+   "idx": 155
+  },
+  {
+   "fieldname": "cb_table_width",
+   "fieldtype": "Column Break",
+   "idx": 156
+  },
+  {
+   "fieldname": "table_min_width",
+   "fieldtype": "Int",
+   "label": "Narrowest (px)",
+   "default": "60",
+   "non_negative": 1,
+   "idx": 157
+  },
+  {
+   "fieldname": "table_max_width",
+   "fieldtype": "Int",
+   "label": "Widest (px)",
+   "default": "600",
+   "non_negative": 1,
+   "idx": 158
+  },
+  {
+   "fieldname": "sec_lists",
+   "fieldtype": "Section Break",
+   "label": "List Views",
+   "description": "More than 10 columns, drag to resize, pin columns, and a scrollbar when the columns do not fit. Choose the columns and how many with List Settings in a list's menu. Version 15 only: version 16 has this built in.",
+   "idx": 159
+  },
+  {
+   "fieldname": "wide_lists",
+   "fieldtype": "Check",
+   "label": "Wide Lists",
+   "default": "1",
+   "description": "Up to 30 columns in List Settings, a scrollbar when they do not fit",
+   "idx": 160
+  },
+  {
+   "fieldname": "list_resize",
+   "fieldtype": "Check",
+   "label": "Drag to Resize Columns",
+   "default": "1",
+   "depends_on": "wide_lists",
+   "description": "Each user's widths are remembered; Reset Column Widths is in the list's menu",
+   "idx": 161
+  },
+  {
+   "fieldname": "list_pin_title",
+   "fieldtype": "Check",
+   "label": "Keep the Title Column in View",
+   "default": "1",
+   "depends_on": "wide_lists",
+   "description": "The first column stays put when the list scrolls sideways. Users can pin more columns with the pin in a column heading.",
+   "idx": 162
+  },
+  {
+   "fieldname": "cb_lists",
+   "fieldtype": "Column Break",
+   "idx": 163
+  },
+  {
+   "fieldname": "list_columns",
+   "fieldtype": "Int",
+   "label": "Columns When None Are Chosen",
+   "default": "0",
+   "non_negative": 1,
+   "depends_on": "wide_lists",
+   "description": "For lists without a number in List Settings. 0 lets the screen width decide (4 to 10).",
+   "idx": 164
+  },
+  {
+   "fieldname": "list_zebra",
+   "fieldtype": "Check",
+   "label": "Striped Rows",
+   "default": "0",
+   "depends_on": "wide_lists",
+   "idx": 165
+  },
+  {
+   "fieldname": "tab_admin",
+   "fieldtype": "Tab Break",
+   "label": "Administrator",
+   "permlevel": 1,
+   "idx": 166
+  },
+  {
+   "fieldname": "sec_admin",
+   "fieldtype": "Section Break",
+   "description": "Only the Administrator user sees and changes these. Other System Managers cannot see this tab.",
+   "permlevel": 1,
+   "idx": 167
+  },
+  {
+   "fieldname": "hide_help",
+   "fieldtype": "Check",
+   "label": "Hide Help",
+   "default": "1",
+   "permlevel": 1,
+   "description": "Removes the Help menu everywhere.",
+   "idx": 168
+  },
+  {
+   "fieldname": "hide_notifications",
+   "fieldtype": "Check",
+   "label": "Hide Notifications",
+   "default": "0",
+   "permlevel": 1,
+   "idx": 169
+  },
+  {
+   "fieldname": "hide_search",
+   "fieldtype": "Check",
+   "label": "Hide Search",
+   "default": "0",
+   "permlevel": 1,
+   "description": "The search box and Ctrl+K / Ctrl+G.",
+   "idx": 170
+  },
+  {
+   "fieldname": "hide_onboarding",
+   "fieldtype": "Check",
+   "label": "Hide Setup Guides on Workspaces",
+   "default": "0",
+   "permlevel": 1,
+   "description": "The \"Let's set up\" boxes.",
+   "idx": 171
+  },
+  {
+   "fieldname": "hide_form_details",
+   "fieldtype": "Check",
+   "label": "Hide the Details Column in Forms",
+   "default": "0",
+   "permlevel": 1,
+   "description": "Assigned To, Attachments, Tags and Share.",
+   "idx": 172
+  },
+  {
+   "fieldname": "hide_list_filters",
+   "fieldtype": "Check",
+   "label": "Hide the Filter Column in Lists",
+   "default": "0",
+   "permlevel": 1,
+   "idx": 173
+  },
+  {
+   "fieldname": "hide_like_comment",
+   "fieldtype": "Check",
+   "label": "Hide Likes and Comment Counts in Lists",
+   "default": "0",
+   "permlevel": 1,
+   "idx": 174
+  },
+  {
+   "fieldname": "cb_admin",
+   "fieldtype": "Column Break",
+   "permlevel": 1,
+   "idx": 175
+  },
+  {
+   "fieldname": "lock_workspaces",
+   "fieldtype": "Check",
+   "label": "Only the Administrator Edits Workspaces",
+   "default": "0",
+   "permlevel": 1,
+   "description": "Nobody else can create, edit, hide, move or delete a workspace. Checked by the server, not only hidden.",
+   "idx": 176
+  },
+  {
+   "fieldname": "lock_settings",
+   "fieldtype": "Check",
+   "label": "Only the Administrator Changes These Settings",
+   "default": "0",
+   "permlevel": 1,
+   "description": "System Managers can still read them.",
+   "idx": 177
+  },
+  {
+   "fieldname": "force_theme",
+   "fieldtype": "Select",
+   "label": "Theme for Everyone",
+   "options": "Let Each User Choose\nLight\nDark\nAutomatic",
+   "default": "Let Each User Choose",
+   "permlevel": 1,
+   "description": "Automatic follows each computer's setting. Dark at night (Automatic tab) still applies.",
+   "idx": 178
+  },
+  {
+   "fieldname": "sec_menu",
+   "fieldtype": "Section Break",
+   "label": "User Menu",
+   "permlevel": 1,
+   "description": "Entries to take out of the menu under the user's picture.",
+   "idx": 179
+  },
+  {
+   "fieldname": "hide_menu_session",
+   "fieldtype": "Check",
+   "label": "Session Defaults",
+   "default": "0",
+   "permlevel": 1,
+   "idx": 180
+  },
+  {
+   "fieldname": "hide_menu_website",
+   "fieldtype": "Check",
+   "label": "View Website",
+   "default": "0",
+   "permlevel": 1,
+   "idx": 181
+  },
+  {
+   "fieldname": "hide_menu_apps",
+   "fieldtype": "Check",
+   "label": "Apps",
+   "default": "0",
+   "permlevel": 1,
+   "idx": 182
+  },
+  {
+   "fieldname": "cb_menu",
+   "fieldtype": "Column Break",
+   "permlevel": 1,
+   "idx": 183
+  },
+  {
+   "fieldname": "hide_menu_reload",
+   "fieldtype": "Check",
+   "label": "Reload",
+   "default": "0",
+   "permlevel": 1,
+   "idx": 184
+  },
+  {
+   "fieldname": "hide_menu_theme",
+   "fieldtype": "Check",
+   "label": "Toggle Theme",
+   "default": "0",
+   "permlevel": 1,
+   "description": "Always out when one theme is set for everyone.",
+   "idx": 185
+  },
+  {
+   "fieldname": "hide_menu_width",
+   "fieldtype": "Check",
+   "label": "Toggle Full Width",
+   "default": "1",
+   "permlevel": 1,
+   "description": "Pages are already full width with the sidebar.",
+   "idx": 186
+  },
+  {
+   "fieldname": "sec_css",
+   "fieldtype": "Section Break",
+   "label": "Extra Styles",
+   "permlevel": 1,
+   "collapsible": 1,
+   "idx": 187
+  },
+  {
+   "fieldname": "custom_css",
+   "fieldtype": "Code",
+   "label": "CSS for the Desk",
+   "options": "CSS",
+   "permlevel": 1,
+   "description": "Added after everything else, on every desk page.",
+   "idx": 188
+  },
+  {
+   "fieldname": "defaults_set",
+   "fieldtype": "Check",
+   "label": "Defaults Set",
+   "hidden": 1,
+   "idx": 189
+  },
+  {
+   "fieldname": "filled_version",
+   "fieldtype": "Int",
+   "label": "Filled Version",
+   "hidden": 1,
+   "default": "0",
+   "idx": 190
+  }
+ ],
+ "field_order": [
+  "tab_colour",
+  "sec_main",
+  "enabled",
+  "swatches",
+  "colour",
+  "custom_colour",
+  "cb_main",
+  "intensity",
+  "apply_to",
+  "dark_mode",
+  "tint_buttons",
+  "stripes",
+  "accent_line",
+  "tint_active",
+  "sec_parts",
+  "tint_sidebar",
+  "tint_header",
+  "tint_page",
+  "cb_parts",
+  "tint_cards",
+  "tint_controls",
+  "tint_dialogs",
+  "tab_auto",
+  "sec_auto",
+  "auto_enabled",
+  "auto_mode",
+  "cb_auto",
+  "forecast",
+  "sec_rotate",
+  "rotate_every",
+  "change_at",
+  "rotation_start",
+  "cb_rotate",
+  "colour_set",
+  "rotation_order",
+  "own_picker",
+  "own_colours",
+  "rotation_skip",
+  "sec_week",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "cb_week",
+  "friday",
+  "saturday",
+  "sunday",
+  "sec_month",
+  "january",
+  "february",
+  "march",
+  "april",
+  "cb_month_4",
+  "may",
+  "june",
+  "july",
+  "august",
+  "cb_month_8",
+  "september",
+  "october",
+  "november",
+  "december",
+  "sec_clock",
+  "time_slots",
+  "sec_special",
+  "special_days",
+  "sec_dark",
+  "auto_dark",
+  "cb_dark",
+  "dark_from",
+  "dark_to",
+  "sec_weekend",
+  "weekend_colour",
+  "cb_weekend",
+  "weekend_days",
+  "tab_sidebar",
+  "sec_sidebar",
+  "sidebar_enabled",
+  "sidebar_style",
+  "sidebar_start",
+  "cb_sidebar",
+  "sidebar_width",
+  "form_sidebar_right",
+  "keep_top_bar",
+  "setup_check",
+  "sec_look",
+  "sidebar_spacing",
+  "header_gap",
+  "sidebar_icon_size",
+  "sidebar_font_size",
+  "cb_look",
+  "sidebar_colour",
+  "show_icons",
+  "show_section_titles",
+  "open_groups",
+  "peek_on_hover",
+  "hide_scrollbar",
+  "sec_brand",
+  "sidebar_title",
+  "sidebar_logo",
+  "sidebar_footer",
+  "cb_brand",
+  "hidden_workspaces",
+  "pinned_workspaces",
+  "collapse_shortcut",
+  "show_search",
+  "show_notifications",
+  "tab_label",
+  "sec_label",
+  "show_label",
+  "label_text",
+  "label_style",
+  "label_position",
+  "label_colour",
+  "label_pulse",
+  "cb_label",
+  "title_prefix",
+  "tint_favicon",
+  "sec_watermark",
+  "show_watermark",
+  "watermark_text",
+  "cb_watermark",
+  "watermark_strength",
+  "sec_notice",
+  "show_notice",
+  "notice_text",
+  "notice_kind",
+  "cb_notice",
+  "notice_from",
+  "notice_to",
+  "notice_dismissible",
+  "notice_link",
+  "notice_link_text",
+  "notice_roles",
+  "sec_rule",
+  "when_to_apply",
+  "url_match",
+  "cb_rule",
+  "show_to",
+  "sec_rule_more",
+  "only_roles",
+  "skip_users",
+  "cb_rule_more",
+  "active_from",
+  "active_to",
+  "tab_tables",
+  "sec_tables",
+  "wide_tables",
+  "table_resize",
+  "table_pin_index",
+  "cb_tables",
+  "table_wrap",
+  "table_zebra",
+  "sec_table_width",
+  "table_default_width",
+  "cb_table_width",
+  "table_min_width",
+  "table_max_width",
+  "sec_lists",
+  "wide_lists",
+  "list_resize",
+  "list_pin_title",
+  "cb_lists",
+  "list_columns",
+  "list_zebra",
+  "tab_admin",
+  "sec_admin",
+  "hide_help",
+  "hide_notifications",
+  "hide_search",
+  "hide_onboarding",
+  "hide_form_details",
+  "hide_list_filters",
+  "hide_like_comment",
+  "cb_admin",
+  "lock_workspaces",
+  "lock_settings",
+  "force_theme",
+  "sec_menu",
+  "hide_menu_session",
+  "hide_menu_website",
+  "hide_menu_apps",
+  "cb_menu",
+  "hide_menu_reload",
+  "hide_menu_theme",
+  "hide_menu_width",
+  "sec_css",
+  "custom_css",
+  "defaults_set",
+  "filled_version"
+ ],
+ "links": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Administrator",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "track_changes": 1,
+ "modified": "2026-12-18 14:40:00.000000"
+}
